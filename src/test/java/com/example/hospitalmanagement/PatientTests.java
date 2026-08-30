@@ -10,6 +10,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 
+import java.util.List;
+
 @SpringBootTest
 public class PatientTests {
 
@@ -18,12 +20,15 @@ public class PatientTests {
 
     @Autowired
     private PatientService patientService;
-//    @Test
-//    public void testPatientRepository(){
-//
-//        List<Patient> patientList = patientRepository.findAll();
-//        System.out.println(patientList);
-//    }
+    @Test
+    public void testPatientRepository(){
+
+        List<Patient> patientList = patientRepository.findAllPatientWithAppointment();
+        System.out.println(patientList);
+
+        Patient p1 = new Patient();
+        patientRepository.save(p1);
+    }
 
     @Test
     public void testTransactionMethods() {

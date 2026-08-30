@@ -7,6 +7,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -40,10 +41,10 @@ public class Patient {
     @Enumerated(EnumType.STRING)
     private BloodGroupType bloodGroup;
 
-     @OneToOne
-     @JoinColumn(name = "patient_insurance_id")
+    @OneToOne(cascade = {CascadeType.MERGE}, orphanRemoval = true)
+    @JoinColumn(name = "patient_insurance_id")
     private Insurance insurance;
 
-     @OneToMany(mappedBy = "patient")
-     private List<Appointment> appointments;
+    @OneToMany(mappedBy = "patient", cascade = {CascadeType.REMOVE}, orphanRemoval = true, fetch = FetchType.EAGER)
+     private List<Appointment> appointments = new ArrayList<>();
 }
